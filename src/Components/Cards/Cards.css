@@ -1,0 +1,275 @@
+/* ===========================================
+   Cards.css — full file for your Cards.jsx
+   - Dark theme
+   - Outer big card wrapping left and right
+   - Left and right columns equal height
+   - Right-side small cards: 2 per row
+   =========================================== */
+
+   :root{
+    --bg: #0b0b1a;
+    --outer-bg: linear-gradient(145deg, #17172a, #1f1f38);
+    --inner-bg: linear-gradient(145deg, #1d1533, #2b1d4d);
+    --card-bg: #17172a;
+    --muted: #a0a0b8;
+    --accentA: #9261f8;
+    --accentB: #ec6dc5;
+    --glow: rgba(147,97,248,0.25);
+  }
+  
+  /* Page section background */
+  .cards-section {
+    background-color: var(--bg);
+    color: #fff;
+    padding: 100px 16px;
+    font-family: "Poppins", sans-serif;
+  }
+  
+  /* ---------- Heading & subtext ---------- */
+  .main-heading {
+    font-size: 2.3rem;
+    font-weight: 600;
+    color: #ffffff;
+    text-align: center;
+    margin: 0;
+    line-height: 1.05;
+  }
+  
+  .main-heading span {
+    background: linear-gradient(90deg, var(--accentA), var(--accentB));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .sub-text {
+    color: var(--muted);
+    max-width: 760px;
+    margin: 16px auto 0;
+    font-size: 1rem;
+    line-height: 1.6;
+    text-align: center;
+  }
+  
+  /* ---------- Outer big card containing both sides ---------- */
+  .outer-big-card {
+    background: var(--outer-bg);
+    border-radius: 22px;
+    padding: 36px;
+    border: none;
+    box-shadow: 0 0 30px var(--glow);
+    margin-top: 36px;
+  }
+  
+  /* Use flex so left and right columns can stretch to equal height */
+  .cards-row {
+    display: flex;
+    gap: 28px;
+    align-items: stretch;
+    /* allow wrapping on narrow screens */
+    flex-wrap: wrap;
+  }
+  
+  /* ---------- Left column (stakeholder) ---------- */
+  .left-col {
+    flex: 0 0 48%;
+    max-width: 48%;
+    display: flex;
+    align-items: stretch;
+  }
+  
+  /* stakeholder-card styled as an inner big card */
+  .stakeholder-card {
+    background: var(--inner-bg);
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 0 18px rgba(147,97,248,0.22);
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 16px;
+  }
+  
+  /* heading inside left card */
+  .stakeholder-card h3 {
+    font-size: 1.4rem;
+    margin: 0 0 8px 0;
+    color: #fff;
+    font-weight: 600;
+    text-align: left;
+  }
+  
+  /* tag pills */
+  .stakeholder-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  
+  .stakeholder-tags span {
+    background: rgba(46,33,73,0.6);
+    color: #b9a3ff;
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+  
+  /* ---------- Right column (wrapper big card) ---------- */
+  .right-col {
+    flex: 0 0 48%;
+    max-width: 48%;
+    display: flex;
+    align-items: stretch;
+  }
+  
+  /* right wrapper acts like the big card that contains small cards */
+  .right-wrapper-card {
+    background: var(--inner-bg);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 0 18px rgba(147,97,248,0.22);
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    /* ensure this card stretches to match left card height */
+    min-height: 0; /* allow flex children to control height */
+  }
+  
+  /* the container inside right wrapper that holds small cards
+     we use a flex-wrap row so we can force 2-per-row */
+  .right-wrapper-card > .d-flex {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 20px;
+    width: 100%;
+  }
+  
+  /* ---------- Small cards inside right wrapper ---------- */
+  .right-small-card {
+    /* take roughly 50% minus gaps -> 2 cards per row */
+    flex: 0 0 calc(25%);
+    max-width: calc(50% - 10px);
+    background: var(--card-bg);
+    border: 1px solid rgba(47,47,71,0.6);
+    border-radius: 12px;
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform .25s ease, box-shadow .25s ease;
+    padding: 14px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+  }
+  
+  /* hover */
+  .right-small-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 26px rgba(147,97,248,0.18);
+    border-color: rgba(155,108,255,0.45);
+  }
+  
+  .card-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+  }
+  
+  .card-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accentA), var(--accentB));
+    box-shadow: 0 6px 18px rgba(140,63,220,0.18);
+  }
+  
+  .card-content h5 {
+    color: #fff;
+    font-size: 0.98rem;
+    margin: 0;
+    text-align: center;
+    line-height: 1.1;
+  }
+  
+  /* ---------- Ensure equal height behavior ---------- */
+  /* Make the inner big cards stretch to same height inside .cards-row */
+  .cards-row > .left-col,
+  .cards-row > .right-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: stretch;
+  }
+  
+  /* Ensure the inner card fills its column height */
+  .left-col .stakeholder-card,
+  .right-col .right-wrapper-card {
+    height: 100%;
+  }
+  
+  /* ---------- Responsive behavior ---------- */
+  @media (max-width: 1100px) {
+    .left-col,
+    .right-col {
+      flex: 0 0 100%;
+      max-width: 100%;
+    }
+  
+    .right-wrapper-card > .d-flex {
+      gap: 16px;
+    }
+  
+    /* On medium screens, keep two columns but allow small cards to be slightly narrower */
+    .right-small-card {
+      flex: 0 0 calc(50% - 12px);
+      max-width: calc(50% - 12px);
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .cards-section {
+      padding: 48px 12px;
+    }
+  
+    .main-heading {
+      font-size: 1.9rem;
+    }
+  
+    .sub-text {
+      font-size: 0.95rem;
+    }
+  
+    /* Stack columns vertically */
+    .left-col,
+    .right-col {
+      flex: 0 0 90%;
+      max-width: 100%;
+    }
+  
+    /* small cards become full width */
+    .right-small-card {
+      flex: 0 0 90%;
+      max-width: 100%;
+      height: auto; /* let content define height on mobile */
+    }
+  
+    .right-wrapper-card {
+      padding: 18px;
+    }
+  
+    .stakeholder-card {
+      padding: 20px;
+    }
+  }
+  
+  /* small visual tweaks for very small screens */
+  @media (max-width: 420px) {
+    .main-heading { font-size: 1.6rem; }
+    .card-content h5 { font-size: 0.95rem; }
+    .card-icon { width:40px; height:40px; }
+  }
+  

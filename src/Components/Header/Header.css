@@ -1,0 +1,214 @@
+/* ---------- Base Header ---------- */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 28px;
+    background: #ffffff;         /* white background as requested */
+    color: #111;
+    z-index: 1000;
+    box-shadow: 0 2px 6px rgba(16, 24, 40, 0.06);
+    gap: 16px;
+  }
+  
+  /* left & right groups for easier layout */
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  /* logo */
+  .logo {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #0b1220;
+  }
+  
+  /* Desktop nav links */
+  .nav-links {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    flex: 1;
+    justify-content: center;
+  }
+  
+  .nav-links a {
+    color: #0b1220;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 10px;
+    border-radius: 6px;
+  }
+  .nav-links a:hover {
+    background: rgba(0, 170, 255, 0.08);
+  }
+  
+  /* Contact button */
+  .contact-btn {
+    background-color: #00aaff;
+    color: #fff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 22px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .contact-btn:active { transform: translateY(1px); }
+  
+  /* ---------- Hamburger ---------- */
+  .hamburger {
+    display: none; /* hidden on large screens */
+    width: 38px;
+    height: 38px;
+    padding: 6px;
+    border-radius: 8px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  /* three bars */
+  .hamburger .bar {
+    display: block;
+    width: 20px;
+    height: 2px;
+    margin: 4px 0;
+    background: #111;
+    border-radius: 2px;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+  }
+  
+  /* X animation when open */
+  .hamburger.is-open .bar:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+  }
+  .hamburger.is-open .bar:nth-child(2) {
+    opacity: 0;
+  }
+  .hamburger.is-open .bar:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+  
+  /* ---------- Sidebar (mobile) ---------- */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    right: -400px; /* hidden by default off-screen */
+    width: 320px;
+    max-width: 45%;
+    height: 100vh;
+    background: #ffffff;
+    box-shadow: -8px 0 24px rgba(16,24,40,0.12);
+    transition: right 0.32s cubic-bezier(.2,.9,.3,1);
+    z-index: 1100;
+    padding-top: 72px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  
+  /* when open slide in */
+  .sidebar.open {
+    right: 0;
+  }
+  
+  /* close button inside sidebar */
+  .close-btn {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    font-size: 26px;
+    background: none;
+    border: none;
+    color: #111;
+    cursor: pointer;
+  }
+  
+  /* vertical nav inside sidebar */
+  .sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  
+  /* each link appears downwards with staggered animation */
+  .sidebar-nav a {
+    text-decoration: none;
+    color: #0b1220;
+    font-size: 1.05rem;
+    padding: 12px 14px;
+    border-radius: 8px;
+    opacity: 0;
+    transform: translateY(-8px);
+    animation: slideFadeDown 0.36s forwards;
+    /* background hover */
+  }
+  .sidebar-nav a:hover {
+    background: rgba(0,170,255,0.08);
+  }
+  
+  /* stagger using nth-child */
+  .sidebar-nav a:nth-child(1) { animation-delay: 0.06s; }
+  .sidebar-nav a:nth-child(2) { animation-delay: 0.18s; }
+  .sidebar-nav a:nth-child(3) { animation-delay: 0.30s; }
+  
+  /* overlay behind sidebar */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.36);
+    z-index: 1050;
+  }
+  
+  /* animation keyframes */
+  @keyframes slideFadeDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  
+  /* ---------- Responsive ---------- */
+  @media (max-width: 768px) {
+    /* hide desktop nav */
+    .nav-links {
+      display: none;
+    }
+  
+    /* show hamburger */
+    .hamburger {
+      display: inline-flex;
+    }
+  
+    /* keep contact button visible on small screens per request (title + button + hamburger) */
+    .contact-btn {
+      /* smaller-looking on mobile */
+      padding: 6px 10px;
+      font-size: 0.95rem;
+    }
+  
+    /* center logo a bit */
+    .logo { font-size: 1.1rem; }
+  }
+  
+  /* optional: ensure header content doesn't overlap page content */
+  body {
+    padding-top: 80px; /* matches header height */
+  }
+  
